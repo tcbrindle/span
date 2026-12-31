@@ -9,7 +9,7 @@
 
 #include "catch.hpp"
 
-using tcb::span;
+using TCB_SPAN_NAMESPACE_NAME::span;
 
 struct base {};
 struct derived : base {};
@@ -620,7 +620,7 @@ TEST_CASE("make_span()")
 {
     {
         int arr[3] = {1, 2, 3};
-        auto s = tcb::make_span(arr);
+        auto s = TCB_SPAN_NAMESPACE_NAME::make_span(arr);
         static_assert(std::is_same<decltype(s), span<int, 3>>::value, "");
         REQUIRE(s.data() == arr);
         REQUIRE(s.size() == 3);
@@ -628,7 +628,7 @@ TEST_CASE("make_span()")
 
     {
         const int arr[3] = {1, 2, 3};
-        auto s = tcb::make_span(arr);
+        auto s = TCB_SPAN_NAMESPACE_NAME::make_span(arr);
         static_assert(std::is_same<decltype(s), span<const int, 3>>::value, "");
         REQUIRE(s.data() == arr);
         REQUIRE(s.size() == 3);
@@ -636,7 +636,7 @@ TEST_CASE("make_span()")
 
     {
         std::array<int, 3> arr = {1, 2, 3};
-        auto s = tcb::make_span(arr);
+        auto s = TCB_SPAN_NAMESPACE_NAME::make_span(arr);
         static_assert(std::is_same<decltype(s), span<int, 3>>::value, "");
         REQUIRE(s.data() == arr.data());
         REQUIRE(s.size() == arr.size());
@@ -644,7 +644,7 @@ TEST_CASE("make_span()")
 
     {
         const std::array<int, 3> arr = {1, 2, 3};
-        auto s = tcb::make_span(arr);
+        auto s = TCB_SPAN_NAMESPACE_NAME::make_span(arr);
         static_assert(std::is_same<decltype(s), span<const int, 3>>::value, "");
         REQUIRE(s.data() == arr.data());
         REQUIRE(s.size() == 3);
@@ -652,7 +652,7 @@ TEST_CASE("make_span()")
 
     {
         std::array<const int, 3> arr = {1, 2, 3};
-        auto s = tcb::make_span(arr);
+        auto s = TCB_SPAN_NAMESPACE_NAME::make_span(arr);
         static_assert(std::is_same<decltype(s), span<const int, 3>>::value, "");
         REQUIRE(s.data() == arr.data());
         REQUIRE(s.size() == 3);
@@ -660,7 +660,7 @@ TEST_CASE("make_span()")
 
     {
         const std::array<const int, 3> arr = {1, 2, 3};
-        auto s = tcb::make_span(arr);
+        auto s = TCB_SPAN_NAMESPACE_NAME::make_span(arr);
         static_assert(std::is_same<decltype(s), span<const int, 3>>::value, "");
         REQUIRE(s.data() == arr.data());
         REQUIRE(s.size() == 3);
@@ -668,7 +668,7 @@ TEST_CASE("make_span()")
 
     {
         std::vector<int> arr = {1, 2, 3};
-        auto s = tcb::make_span(arr);
+        auto s = TCB_SPAN_NAMESPACE_NAME::make_span(arr);
         static_assert(std::is_same<decltype(s), span<int>>::value, "");
         REQUIRE(s.data() == arr.data());
         REQUIRE(s.size() == arr.size());
@@ -676,7 +676,7 @@ TEST_CASE("make_span()")
 
     {
         const std::vector<int> arr = {1, 2, 3};
-        auto s = tcb::make_span(arr);
+        auto s = TCB_SPAN_NAMESPACE_NAME::make_span(arr);
         static_assert(std::is_same<decltype(s), span<const int>>::value, "");
         REQUIRE(s.data() == arr.data());
         REQUIRE(s.size() == arr.size());
@@ -685,7 +685,7 @@ TEST_CASE("make_span()")
 #ifdef TCB_SPAN_HAVE_CPP17
     {
         std::string_view str = "hello";
-        auto s = tcb::make_span(str);
+        auto s = TCB_SPAN_NAMESPACE_NAME::make_span(str);
         static_assert(std::is_same<decltype(s), span<const char>>::value, "");
         REQUIRE(s.data() == str.data());
         REQUIRE(s.size() == str.size());
@@ -693,7 +693,7 @@ TEST_CASE("make_span()")
 
     {
         const std::string_view str = "hello";
-        auto s = tcb::make_span(str);
+        auto s = TCB_SPAN_NAMESPACE_NAME::make_span(str);
         static_assert(std::is_same<decltype(s), span<const char>>::value, "");
         REQUIRE(s.data() == str.data());
         REQUIRE(s.size() == str.size());

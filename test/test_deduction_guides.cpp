@@ -5,7 +5,7 @@
 
 #include <vector>
 
-using tcb::span;
+using TCB_SPAN_NAMESPACE_NAME::span;
 
 #ifdef TCB_SPAN_HAVE_DEDUCTION_GUIDES
 
