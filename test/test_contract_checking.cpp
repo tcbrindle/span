@@ -7,8 +7,8 @@
 
 #include <vector>
 
-using tcb::make_span;
-using tcb::span;
+using TCB_SPAN_NAMESPACE_NAME::make_span;
+using TCB_SPAN_NAMESPACE_NAME::span;
 
 #define TEST(expr) REQUIRE_THROWS_AS(expr, std::logic_error)
 
@@ -16,16 +16,16 @@ TEST_CASE("span(ptr, length)")
 {
     std::vector<int> vec{1, 2, 3};
 
-    TEST((tcb::span<int, 3>{nullptr, 1}));
-    TEST((tcb::span<int, 3>{vec.data(), 1}));
+    TEST((TCB_SPAN_NAMESPACE_NAME::span<int, 3>{nullptr, 1}));
+    TEST((TCB_SPAN_NAMESPACE_NAME::span<int, 3>{vec.data(), 1}));
 }
 
 TEST_CASE("span(ptr, ptr)")
 {
     std::vector<int> vec{1, 2, 3};
 
-    TEST((tcb::span<int, 3>{nullptr, nullptr}));
-    TEST((tcb::span<int, 3>{vec.data(), vec.data() + 1}));
+    TEST((TCB_SPAN_NAMESPACE_NAME::span<int, 3>{nullptr, nullptr}));
+    TEST((TCB_SPAN_NAMESPACE_NAME::span<int, 3>{vec.data(), vec.data() + 1}));
 }
 
 TEST_CASE("fixed-size subspans")
